@@ -1,12 +1,15 @@
+import { useRouter } from 'expo-router';
 import { Search, SlidersHorizontal } from 'lucide-react-native';
 import React, { useState } from 'react';
 import { FlatList, Image, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { CoffeeCard } from '../../components/ui/CoffeeCard';
 
 const categories = ['All Coffee', 'Machiato', 'Latte', 'Americano'];
 
 export default function HomeScreen() {
   const [activeTab, setActiveTab] = useState('All Coffee');
+  const router = useRouter();
 
   return (
     <ScrollView className="flex-1 bg-coffee-cream" showsVerticalScrollIndicator={false}>
@@ -74,6 +77,47 @@ export default function HomeScreen() {
       <View className="px-8 mt-6 flex-row flex-wrap justify-between">
          {/* We will build the CoffeeCard component next */}
          <Text className="text-coffee-dark font-bold text-lg">Recommended for you</Text>
+      {/* ... previous Header, Search, and Category code ... */}
+
+      {/* Coffee Grid */}
+      <View className="px-8 mt-6 flex-row flex-wrap justify-between">
+        <CoffeeCard 
+          title="Caffe Mocha"
+          description="Deep Foam"
+          price="4.53"
+          rating="4.8"
+          image={require('../../assets/images/MochaImage.png')}
+          onPress={() => router.push('/product/mocha')}
+        />
+        <CoffeeCard 
+          title="Flat White"
+          description="Espresso"
+          price="3.53"
+          rating="4.8"
+          image={require('../../assets/images/FlatWhiteImage.png')}
+          onPress={() => router.push('/product/flat-white')}
+        />
+        {/* You can add more cards here as needed */}
+        <CoffeeCard 
+          title="Heart Mocha"
+          description="Deep Foam"
+          price="4.53"  
+          rating="4.5"
+          image={require('../../assets/images/HeartCoffee.png')}
+          onPress={() => router.push('/product/heart-coffee')}
+          />
+        <CoffeeCard
+          title="Cappuccino"
+          description="Espresso"
+          price="3.53"
+          rating="4.7"
+          image={require('../../assets/images/BlackCoffee.png')}
+          onPress={() => router.push('/product/black-coffee')}
+        />
+      </View>
+      
+      {/* Bottom padding for the Tab Bar */}
+      <View className="h-24" />
       </View>
     </ScrollView>
   );
