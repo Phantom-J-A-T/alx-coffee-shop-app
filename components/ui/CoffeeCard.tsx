@@ -1,8 +1,11 @@
 import { Plus, Star } from 'lucide-react-native';
 import React from 'react';
-import { Image, ImageSourcePropType, Text, TouchableOpacity, View } from 'react-native';
+import { ImageSourcePropType, Text, TouchableOpacity, View } from 'react-native';
+// Import Animated from Reanimated
+import Animated, { FadeIn } from 'react-native-reanimated';
 
 interface CoffeeCardProps {
+  id: string; // Add ID to ensure unique transition tags
   image: ImageSourcePropType;
   title: string;
   description: string;
@@ -11,7 +14,7 @@ interface CoffeeCardProps {
   onPress: () => void;
 }
 
-export const CoffeeCard = ({ image, title, description, price, rating, onPress }: CoffeeCardProps) => {
+export const CoffeeCard = ({ id, image, title, description, price, rating, onPress }: CoffeeCardProps) => {
   return (
     <TouchableOpacity 
       activeOpacity={0.9}
@@ -20,15 +23,22 @@ export const CoffeeCard = ({ image, title, description, price, rating, onPress }
     >
       {/* Image & Rating */}
       <View className="relative">
-        <Image 
+        {/* Changed to Animated.Image with sharedTransitionTag */}
+        <Animated.Image 
+          sharedTransitionTag={`image-${id}`}
           source={image} 
           className="w-full h-32 rounded-2xl" 
           resizeMode="cover" 
         />
-        <View className="absolute top-2 right-2 flex-row items-center bg-black/20 px-2 py-1 rounded-bl-2xl rounded-tr-xl">
+        
+        {/* Rating badge with a simple fade-in */}
+        <Animated.View 
+          entering={FadeIn.delay(300)}
+          className="absolute top-0 right-0 flex-row items-center bg-black/30 px-2 py-1 rounded-bl-2xl rounded-tr-xl"
+        >
           <Star size={10} color="#FBBE21" fill="#FBBE21" />
           <Text className="text-white text-[10px] font-bold ml-1">{rating}</Text>
-        </View>
+        </Animated.View>
       </View>
 
       {/* Details */}
@@ -47,6 +57,7 @@ export const CoffeeCard = ({ image, title, description, price, rating, onPress }
           $ {price}
         </Text>
         <TouchableOpacity 
+          activeOpacity={0.7}
           className="bg-coffee-primary p-2 rounded-xl"
         >
           <Plus size={16} color="white" strokeWidth={3} />

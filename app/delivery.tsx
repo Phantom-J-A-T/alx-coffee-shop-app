@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { ChevronLeft, Phone, Target } from 'lucide-react-native';
 import React from 'react';
 import { Image, SafeAreaView, Text, TouchableOpacity, View } from 'react-native';
+import Animated, { SlideInDown } from 'react-native-reanimated';
 
 export default function DeliveryScreen() {
   const router = useRouter();
@@ -32,8 +33,11 @@ export default function DeliveryScreen() {
         </View>
       </SafeAreaView>
 
-      {/* Bottom Tracking Sheet */}
-      <View className="absolute bottom-0 w-full bg-white rounded-t-[40px] px-8 pt-4 pb-12 shadow-2xl">
+      {/* Animated Bottom Tracking Sheet */}
+      <Animated.View 
+        entering={SlideInDown.springify().damping(15)}
+        className="absolute bottom-0 w-full bg-white rounded-t-[40px] px-8 pt-4 pb-12 shadow-2xl"
+      >
         {/* Handle bar */}
         <View className="w-12 h-1 bg-gray-200 rounded-full self-center mb-6" />
 
@@ -73,7 +77,6 @@ export default function DeliveryScreen() {
         {/* Courier Info */}
         <View className="flex-row items-center justify-between mt-6">
           <View className="flex-row items-center">
-            {/* Using a placeholder for Brooklyn Simmons as per your mockup */}
             <Image 
               source={{ uri: 'https://i.pravatar.cc/150?u=brooklyn' }} 
               className="w-14 h-14 rounded-2xl"
@@ -88,7 +91,7 @@ export default function DeliveryScreen() {
             <Phone size={24} color="#2F2D2C" />
           </TouchableOpacity>
         </View>
-      </View>
+      </Animated.View>
     </View>
   );
 }
